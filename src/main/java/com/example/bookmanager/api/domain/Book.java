@@ -1,4 +1,4 @@
-package com.example.bookmanager.domain;
+package com.example.bookmanager.api.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

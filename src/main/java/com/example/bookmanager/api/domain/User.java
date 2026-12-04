@@ -1,4 +1,4 @@
-package com.example.bookmanager.domain;
+package com.example.bookmanager.api.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -43,3 +43,4 @@ public class User {
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
+}
