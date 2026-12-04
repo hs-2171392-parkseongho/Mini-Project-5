@@ -22,7 +22,7 @@ public class Book {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id")
     private User user;
 
     @Column(nullable = false, length = 200)
@@ -35,6 +35,10 @@ public class Book {
     @Column(columnDefinition = "TEXT")
     @NotBlank(message = "내용은 비워둘 수 없습니다.")
     private String content;
+
+    @Lob
+    @Column
+    private String CoverImageUrl; // 원본 이미지
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
