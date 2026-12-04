@@ -37,8 +37,8 @@ public class Book {
     private String content;
 
     @Lob
-    @Column
-    private String CoverImageUrl; // 원본 이미지
+    @Column(columnDefinition = "TEXT")
+    private String CoverImageUrl;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
