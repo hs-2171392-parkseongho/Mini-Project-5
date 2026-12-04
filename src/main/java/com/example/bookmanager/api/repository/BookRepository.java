@@ -1,6 +1,6 @@
 package com.example.bookmanager.api.repository;
 
-import com.example.bookmanager.domain.Book;
+import com.example.bookmanager.api.domain.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

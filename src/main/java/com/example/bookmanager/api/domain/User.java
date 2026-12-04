@@ -1,4 +1,4 @@
-package com.example.bookmanager.domain;
+package com.example.bookmanager.api.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;

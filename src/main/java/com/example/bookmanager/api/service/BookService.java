@@ -1,6 +1,6 @@
 package com.example.bookmanager.api.service;
 
-import com.example.bookmanager.domain.Book;
+import com.example.bookmanager.api.domain.Book;
 import com.example.bookmanager.api.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -1,6 +1,6 @@
 package com.example.bookmanager.api.controller;
 
-import com.example.bookmanager.domain.Book;
+import com.example.bookmanager.api.domain.Book;
 import com.example.bookmanager.api.service.BookService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
