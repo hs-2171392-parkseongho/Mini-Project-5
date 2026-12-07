@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -41,15 +42,15 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Book create(@Valid @RequestBody BookRequest request) {
+    public Book create(@Valid @RequestBody BookRequest request, Principal principal) {
         if (request.coverImageUrl() != null && !request.coverImageUrl().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED, "표지 저장 기능이 아직 연결되지 않았습니다.");
         }
-        return bookService.create(request.toBook());
+        return bookService.create(request.toBook(), principal.getName());
     }
 
     @PatchMapping("/{id}")
-    public Book update(@PathVariable("id") Long id, @RequestBody BookRequest request) {
+    public Book update(@PathVariable("id") Long id, @RequestBody BookRequest request, Principal principal) {
         if (request.coverImageUrl() != null) {
             throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED, "표지 저장 기능이 아직 연결되지 않았습니다.");
         }
@@ -59,13 +60,13 @@ public class BookController {
         if (request.content() != null && !StringUtils.hasText(request.content())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "내용은 비워둘 수 없습니다.");
         }
-        return bookService.update(id, request.toBook());
+        return bookService.update(id, request.toBook(), principal.getName());
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable("id") Long id) {
-        bookService.delete(id);
+    public void delete(@PathVariable("id") Long id, Principal principal) {
+        bookService.delete(id, principal.getName());
     }
 
     public record BookRequest(
