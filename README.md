@@ -60,6 +60,7 @@
 | 13 | 추가 | 로그인 | POST | `/auth/login` | 로그인 (토큰 발급) | - |
 | 14 | 추가 | 로그인 | GET | `/auth/me` | 내 정보 조회 | 필요 |
 
+  
 ## 미션 2. 프로젝트 초기 구성 + Domain 설계
 
 ### 프로젝트 구성
@@ -128,7 +129,7 @@
 | CORS | `WebConfig.java` | 프론트엔드 요청 허용 설정 |
 | 실행 환경 | `application.yml` 또는 `application.yaml` | 애플리케이션 환경 설정
 
-
+  
 ## 미션 3. Repository + Service + GET 2종  
 
 ### Service
@@ -180,6 +181,7 @@
 | `books.user_id` NOT NULL 제약으로 사용자 없이 저장 불가 | `Book.user`가 `optional = false` | `optional = false` 제거 |
 | `@DataJpaTest`가 `@SpringBootConfiguration`을 찾지 못함 | 테스트 클래스가 `java` 루트 바로 아래 `repository` 패키지에 있었음 | `com.example.bookmanager.api.repository` 패키지로 이동 |
 
+  
 ## 미션 4. 입력 검증 + 등록·부분 수정·삭제 + 프론트엔드 연동
 
 ### Domain 및 입력 검증
@@ -213,7 +215,7 @@
 | PATCH | `/books/{id}` | 전달된 항목만 부분 수정 | `200 OK`, 수정한 도서 |
 | DELETE | `/books/{id}` | 도서 삭제 | `204 No Content`, 본문 없음 |
 
-### 프론트엔드 등록·수정
+### 도서 등록/수정 화면 동작
 
 `BookForm.jsx`에서 URL의 `id` 유무에 따라 등록과 수정 화면을 구분합니다.
 
@@ -230,7 +232,7 @@
   - 실패 시 오류 안내 팝업 표시
   - 화면 이동 시 진행 중인 조회 요청을 `AbortController`로 취소
 
-### 프론트엔드 삭제
+### 도서 삭제 확인 및 처리
 
 `BookDetail.jsx`에서 삭제 확인 팝업을 통해 도서를 삭제합니다.
 
@@ -250,6 +252,7 @@
 | 삭제 | 정상 삭제 시 `204`, 응답 본문 없음 | 삭제 확인·완료 팝업 및 목록 이동 |
 | 작성자 확인 | 다른 회원의 수정·삭제 요청 시 `403` | 실패 안내 표시 |
 
+  
 ## 미션 5+6. 예외 처리 및 트랜잭션 적용
 
 ### 사용자 정의 예외
