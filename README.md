@@ -1,3 +1,65 @@
+## 미션 1. ERD 작성 + API 정의서
+
+### ERD 작성
+![ERD 그림](image.png)
+
+### API 정의서
+
+#### 기본 정보
+- 기본 URL: `http://localhost:8080`
+- 데이터 형식: JSON (UTF-8)
+- 날짜 형식: ISO 8601 (예: `2026-12-04T10:30:00`)
+- CORS: `http://localhost:5173` 허용
+
+#### 인증
+- 인증 방식: JWT Bearer Token
+- 헤더: `Authorization: Bearer {accessToken}`
+- 조회(GET)는 로그인 없이 가능하다.
+- 도서 등록·수정·삭제, 댓글, 좋아요/싫어요는 로그인이 필요하다.
+- 도서·댓글의 수정·삭제는 작성자 본인만 가능하다.
+
+#### 오류 처리
+입력값 검증에 실패하면 `message`에 실패 메시지를 명시하며, 400 Bad Request의 경우 `errors`에 필드별 사유를 함께 전달한다.
+
+```json
+{
+    "status": 400,
+    "message": "입력값이 올바르지 않습니다.",
+    "errors": {
+        "title": "제목은 비워둘 수 없습니다."
+    },
+    "timestamp": "2026-12-04T10:30:00"
+}
+```
+
+| 상태 코드 | 설명 |
+| --- | --- |
+| 400 Bad Request | 필수 값 누락, 공백 입력 등 검증 실패 |
+| 401 Unauthorized | 토큰이 없거나 만료, 로그인 정보 불일치 |
+| 403 Forbidden | 작성자가 아닌 사용자의 수정·삭제 |
+| 404 Not Found | 도서·댓글을 찾을 수 없음 |
+| 409 Conflict | 이미 가입된 이메일 |
+| 500 Internal Server Error | 서버 내부 오류 |
+
+#### 엔드포인트 요약
+
+| No | 구분 | 기능 | Method | URL | 설명 | 로그인 추가 시 |
+|----|------|------|--------|-----|------|----------------|
+| 1 | 필수 | 책 | GET | `/books` | 도서 목록 조회 + 제목/저자 검색 | 불필요 |
+| 2 | 필수 | 책 | GET | `/books/{id}` | 도서 상세 조회 | 불필요 |
+| 3 | 필수 | 책 | POST | `/books` | 도서 등록 | 필요 |
+| 4 | 필수 | 책, AI 표지 | PATCH | `/books/{id}` | 도서 수정 / AI 표지 저장 | 필요 (작성자) |
+| 5 | 필수 | 책 | DELETE | `/books/{id}` | 도서 삭제 | 필요 (작성자) |
+| 6 | 추가 | 댓글 | GET | `/books/{id}/comments` | 댓글 목록 조회 | 불필요 |
+| 7 | 추가 | 댓글 | POST | `/books/{id}/comments` | 댓글 작성 | 필요 |
+| 8 | 추가 | 댓글 | PATCH | `/comments/{commentId}` | 댓글 수정 | 필요 (작성자) |
+| 9 | 추가 | 댓글 | DELETE | `/comments/{commentId}` | 댓글 삭제 | 필요 (작성자) |
+| 10 | 추가 | 좋아요/싫어요 | PUT | `/books/{id}/reaction` | 좋아요 또는 싫어요 지정 | 필요 |
+| 11 | 추가 | 좋아요/싫어요 | DELETE | `/books/{id}/reaction` | 내 반응 취소 | 필요 |
+| 12 | 추가 | 로그인 | POST | `/auth/signup` | 회원가입 | - |
+| 13 | 추가 | 로그인 | POST | `/auth/login` | 로그인 (토큰 발급) | - |
+| 14 | 추가 | 로그인 | GET | `/auth/me` | 내 정보 조회 | 필요 |
+
 ## 미션 2. 프로젝트 초기 구성 + Domain 설계
 
 ### 프로젝트 구성
