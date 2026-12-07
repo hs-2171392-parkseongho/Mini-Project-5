@@ -9,8 +9,6 @@
   - `bookRepository.findById(id)` 결과가 없으면 `NoSuchElementException` 발생
 - `BookRepository`는 `@RequiredArgsConstructor`를 이용한 생성자 주입으로 받음
 
-  <br/>  
-
 ### API
 
 | Method | URL | 설명 |
@@ -18,7 +16,6 @@
 | GET | `/books` | 도서 전체 목록 조회 |
 | GET | `/books?keyword={값}` | 제목/저자 키워드 검색 |
 | GET | `/books/{id}` | 도서 상세 조회 |
-  <br/>  
 
 ### 테스트 데이터 및 H2 콘솔
 
@@ -32,7 +29,6 @@
 | JDBC URL | `jdbc:h2:mem:backdb` |
 | User Name | `sa` |
 | Password | `1234` |
-  <br/>  
 
 ### Repository CRUD 검증
 
@@ -44,7 +40,6 @@
 | 키워드_검색 | 제목 또는 저자에 키워드가 포함된 도서만 대소문자 구분 없이 조회됨 |
 | 수정 | 필드 변경 후 flush/clear 뒤 재조회 시 변경 값이 반영됨 |
 | 삭제 | `deleteById()` 후 조회 결과가 비어 있음 |
-  <br/>  
 
 ### 트러블슈팅
 
