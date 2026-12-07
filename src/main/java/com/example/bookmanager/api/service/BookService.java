@@ -8,6 +8,7 @@ import com.example.bookmanager.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class BookService {
 
     // ===== 미션 3: 조회 =====
 
+    @Transactional(readOnly = true)
     public List<Book> findAll(String keyword) {
         if (keyword == null || keyword.isBlank()) {
             return bookRepository.findAll();
@@ -29,6 +31,7 @@ public class BookService {
                 .findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(keyword, keyword);
     }
 
+    @Transactional(readOnly = true)
     public Book findById(Long id) {
         return bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
@@ -36,6 +39,7 @@ public class BookService {
 
     // ===== 미션 4: 등록 / 부분 수정 / 삭제 =====
 
+    @Transactional
     public Book create(Book book, String email) {
         User user = userRepository
             .findByEmail(email)
@@ -45,6 +49,7 @@ public class BookService {
         return bookRepository.save(book);
     }
 
+    @Transactional
     public Book update(Long id, Book request, String email) {
         Book book = findById(id);
         checkOwner(book, email);
@@ -61,6 +66,7 @@ public class BookService {
         return bookRepository.save(book);
     }
 
+    @Transactional
     public void delete(Long id, String email) {
         Book book = findById(id);   // 없는 id면 예외
         checkOwner(book, email);
