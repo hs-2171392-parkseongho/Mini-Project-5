@@ -14,12 +14,12 @@
 #### 인증
 - 인증 방식: JWT Bearer Token
 - 헤더: `Authorization: Bearer {accessToken}`
-- 조회(GET)는 로그인 없이 가능하다.
-- 도서 등록·수정·삭제, 댓글, 좋아요/싫어요는 로그인이 필요하다.
-- 도서·댓글의 수정·삭제는 작성자 본인만 가능하다.
+- 조회(GET)는 로그인 없이 가능
+- 도서 등록·수정·삭제, 댓글, 좋아요/싫어요는 로그인 필요
+- 도서·댓글의 수정·삭제는 작성자 본인만 가능
 
 #### 오류 처리
-입력값 검증에 실패하면 `message`에 실패 메시지를 명시하며, 400 Bad Request의 경우 `errors`에 필드별 사유를 함께 전달한다.
+입력값 검증에 실패하면 `message`에 실패 메시지를 명시하며, 400 Bad Request의 경우 `errors`에 필드별 사유를 함께 전달
 
 ```json
 {
@@ -164,7 +164,7 @@
 
 ### Repository CRUD 검증
 
-`@DataJpaTest` 기반 `BookRepositoryTest`로 기본 CRUD 동작을 검증했다. (4건 모두 통과)
+`@DataJpaTest` 기반 `BookRepositoryTest`로 기본 CRUD 동작 검증 (4건 모두 통과)
 
 | 테스트 | 검증 내용 |
 |--------|-----------|
@@ -207,7 +207,7 @@
 
 ### API
 
-기본 주소는 `http://localhost:8080`이며, POST와 PATCH 요청 본문은 JSON으로 전송합니다.
+기본 주소는 `http://localhost:8080`이며, POST와 PATCH 요청 본문은 JSON으로 전송
 
 | **Method** | **URL** | **설명** | **성공 응답** |
 | --- | --- | --- | --- |
@@ -217,7 +217,7 @@
 
 ### 도서 등록/수정 화면 동작
 
-`BookForm.jsx`에서 URL의 `id` 유무에 따라 등록과 수정 화면을 구분합니다.
+`BookForm.jsx`에서 URL의 `id` 유무에 따라 등록과 수정 화면 구분
 
 - **등록**
   - 제목·저자·내용을 입력받아 `POST /books` 요청
@@ -234,7 +234,7 @@
 
 ### 도서 삭제 확인 및 처리
 
-`BookDetail.jsx`에서 삭제 확인 팝업을 통해 도서를 삭제합니다.
+`BookDetail.jsx`에서 삭제 확인 팝업을 통해 도서 삭제
 
 - 삭제 버튼을 누르면 대상 도서 제목과 함께 확인 팝업 표시
 - ‘예’를 선택한 경우에만 `DELETE /books/{id}` 요청
@@ -283,7 +283,7 @@ public Book findById(Long id) {
 
 ### 공통 예외 처리
 
-`GlobalExceptionHandler`에 `@RestControllerAdvice`를 적용해 컨트롤러에서 발생한 예외를 공통 JSON 형식으로 반환합니다.
+`GlobalExceptionHandler`에 `@RestControllerAdvice`를 적용해 컨트롤러에서 발생한 예외를 공통 JSON 형식으로 반환
 
 | **예외** | **응답 상태** | **처리 내용** |
 | --- | --- | --- |
@@ -295,7 +295,7 @@ public Book findById(Long id) {
 
 ### 오류 응답
 
-공통 응답에는 `status`, `message`, `timestamp`를 포함합니다.
+공통 응답에는 `status`, `message`, `timestamp` 포함
 
 ```json
 {
@@ -305,7 +305,7 @@ public Book findById(Long id) {
 }
 ```
 
-입력 검증 실패 시 `errors`에 필드별 오류 메시지를 추가합니다. 같은 필드에서 여러 오류가 발생하면 수집된 첫 메시지를 사용합니다.
+입력 검증 실패 시 `errors`에 필드별 오류 메시지 추가. 같은 필드에서 여러 오류가 발생하면 수집된 첫 메시지 사용
 
 ```json
 {
@@ -336,4 +336,5 @@ public Book findById(Long id) {
 | 비로그인 댓글 작성 | `401` | 로그인 안내 및 로그인 화면 이동 |
 | 잘못된 JSON 또는 ID 타입 | `400` 및 공통 오류 JSON | 요청 실패 안내 |
 
-프론트엔드가 입력을 먼저 차단하는 경우에는 Postman으로 잘못된 값을 직접 전송해 서버 검증을 확인합니다.
+프론트엔드가 입력을 먼저 차단하는 경우에는 Postman으로 잘못된 값을 직접 전송해 서버 검증 확인
+
