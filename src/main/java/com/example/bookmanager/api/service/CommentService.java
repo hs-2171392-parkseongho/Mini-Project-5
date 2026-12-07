@@ -4,6 +4,7 @@ import com.example.bookmanager.api.domain.Book;
 import com.example.bookmanager.api.domain.Comment;
 import com.example.bookmanager.api.domain.User;
 import com.example.bookmanager.api.dto.CommentResponse;
+import com.example.bookmanager.api.exception.BookNotFoundException;
 import com.example.bookmanager.api.repository.BookRepository;
 import com.example.bookmanager.api.repository.CommentRepository;
 import com.example.bookmanager.api.repository.UserRepository;
@@ -35,8 +36,7 @@ public class CommentService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "로그인 정보를 확인할 수 없습니다."));
         Book book = bookRepository.findById(bookId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "해당 도서를 찾을 수 없습니다."));
+                .orElseThrow(BookNotFoundException::new);
 
         Comment comment = new Comment();
         comment.setBook(book);

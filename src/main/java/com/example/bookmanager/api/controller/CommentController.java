@@ -9,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -55,16 +54,6 @@ public class CommentController {
     public ResponseEntity<Map<String, Object>> handleStatus(ResponseStatusException exception) {
         return ResponseEntity.status(exception.getStatusCode())
                 .body(errorBody(exception.getStatusCode().value(), exception.getReason()));
-    }
-
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException exception) {
-        Map<String, String> fields = new LinkedHashMap<>();
-        exception.getBindingResult().getFieldErrors().forEach(error ->
-                fields.putIfAbsent(error.getField(), error.getDefaultMessage()));
-        Map<String, Object> body = errorBody(400, "입력값이 올바르지 않습니다.");
-        body.put("errors", fields);
-        return ResponseEntity.badRequest().body(body);
     }
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})

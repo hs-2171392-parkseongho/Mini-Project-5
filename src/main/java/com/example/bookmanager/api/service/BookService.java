@@ -2,6 +2,7 @@ package com.example.bookmanager.api.service;
 
 import com.example.bookmanager.api.domain.Book;
 import com.example.bookmanager.api.domain.User;
+import com.example.bookmanager.api.exception.BookNotFoundException;
 import com.example.bookmanager.api.repository.BookRepository;
 import com.example.bookmanager.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @Service
 @RequiredArgsConstructor
@@ -30,9 +30,8 @@ public class BookService {
     }
 
     public Book findById(Long id) {
-        // 미션 5에서 BookNotFoundException으로 교체 예정
         return bookRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("도서를 찾을 수 없습니다. id=" + id));
+                .orElseThrow(BookNotFoundException::new);
     }
 
     // ===== 미션 4: 등록 / 부분 수정 / 삭제 =====
