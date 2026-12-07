@@ -1,5 +1,5 @@
 INSERT INTO users(email, password, nickname, role, created_at)
-VALUES ('a@a.com', 'pw', 'tester', 'USER', NOW());
+VALUES ('a@a.com', '{noop}pw', 'tester', 'USER', NOW());
 
 INSERT INTO books(user_id, title, author, content, created_at, updated_at)
 VALUES (1, 'Spring 입문', '김철수', 'Spring Boot 기초 내용', NOW(), NOW()),
