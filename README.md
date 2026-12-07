@@ -1,4 +1,4 @@
-##미션 2. 프로젝트 초기 구성 + Domain 설계
+## 미션 2. 프로젝트 초기 구성 + Domain 설계
 
 ### 프로젝트 구성
 
@@ -65,6 +65,7 @@
 | Controller | `BookController.java` | 도서 API 요청·응답을 위한 기본 구조 작성 |
 | CORS | `WebConfig.java` | 프론트엔드 요청 허용 설정 |
 | 실행 환경 | `application.yml` 또는 `application.yaml` | 애플리케이션 환경 설정
+
 
 ## 미션 3. Repository + Service + GET 2종  
 
