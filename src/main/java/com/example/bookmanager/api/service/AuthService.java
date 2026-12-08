@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @RequiredArgsConstructor
@@ -17,6 +18,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
 
+    @Transactional
     public UserResponse save(String email, String password, String nickname) {
         if (userRepository.findByEmail(email).isPresent()) {
             throw new ResponseStatusException(
@@ -32,6 +34,7 @@ public class AuthService {
         return toResponse(userRepository.save(user));
     }
 
+    @Transactional(readOnly = true)
     public TokenResponse login(String email, String password) {
         User user = userRepository.findByEmail(email)
                 .filter(u -> passwordEncoder.matches(password, u.getPassword()))
@@ -44,6 +47,7 @@ public class AuthService {
                         user.getEmail(), user.getRole()), "Bearer");
     }
 
+    @Transactional(readOnly = true)
     public UserResponse findByEmail(String email) {
         return userRepository.findByEmail(email)
                 .map(this::toResponse)
